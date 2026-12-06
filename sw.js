@@ -1,10 +1,10 @@
 "use strict";
-const VERSION="diet-record-v13";
-const CORE=["./","index.html","style.css?v=13","model.js?v=13","storage.js?v=13","app.js?v=13","import.js?v=13","manifest.json","assets/app-icon-180.png","assets/app-icon-192.png","assets/app-icon-512.png"];
+const VERSION="diet-record-v14";
+const CORE=["./","index.html","style.css?v=14","model.js?v=14","storage.js?v=14","app.js?v=14","import.js?v=14","manifest.json","assets/app-icon-180.png","assets/app-icon-192.png","assets/app-icon-512.png"];
 const bust=url=>url+(url.includes("?")?"&":"?")+"sw="+VERSION;
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(VERSION).then(cache=>Promise.all(CORE.map(url=>
-    fetch(bust(url),{cache:"reload"}).then(response=>{
+    fetch(bust(url)).then(response=>{
       if(!response.ok)throw new Error("precache failed: "+url);
       return cache.put(url,response);
     })
@@ -25,7 +25,7 @@ self.addEventListener("fetch",event=>{
     const lookup=navigation?cache.match("index.html"):cache.match(request);
     return lookup.then(hit=>{
       if(hit)return hit;
-      return fetch(request,{cache:navigation?"reload":"default"}).then(response=>{
+      return fetch(request).then(response=>{
         if(response.ok){
           const copy=response.clone();
           const key=navigation?"index.html":request;
