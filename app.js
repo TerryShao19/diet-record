@@ -586,7 +586,7 @@ function deviceSyncDialog(){
   const weightDays=Object.values(state.days).filter(day=>has(day.weight)).length;
   dialog("设备同步",
     '<p>同步文件包含 <strong>'+state.foods.length+'</strong> 种食品、<strong>'+state.entries.length+'</strong> 笔饮食记录、<strong>'+weightDays+'</strong> 天体重，以及目标设置。</p>'+
-    '<p class="section-note">在这台设备点「导出同步文件」，用 AirDrop、文件或微信发到另一台设备；在另一台设备选「导入同步文件」并选「合并导入」。两台设备都保留自己的数据，重复项自动去重，较新的修改会覆盖旧的。</p>'+
+    '<p class="section-note">在这台设备点「导出同步文件」，用 AirDrop、文件或微信发到另一台设备；在另一台设备选「导入同步文件」并选「合并导入」。两台设备都保留自己的数据，重复项自动去重，较新的修改会覆盖旧的。删除操作不会自动传播，删除后请在另一台设备也删一下，或用「替换导入」。</p>'+
     '<div class="form-actions">'+btn("导出同步文件","shareSync",undefined,"btn primary")+'</div>'+
     '<form data-form="importBackup" style="margin-top:14px">'+field("backup","导入另一台设备的同步文件","file","",'required accept="application/json,.json"')+formAction("查看并合并")+'</form>'+
     '<p class="section-note">当前设备的数据只保存在本机，不会上传到任何服务器。建议每次换设备前后各同步一次。</p>');
