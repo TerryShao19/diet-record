@@ -1,6 +1,6 @@
 "use strict";
-const VERSION="diet-record-v9";
-const CORE=["./","index.html","style.css?v=9","model.js?v=9","storage.js?v=9","app.js?v=9","import.js?v=9","manifest.json","assets/app-icon-180.png","assets/app-icon-192.png","assets/app-icon-512.png"];
+const VERSION="diet-record-v10";
+const CORE=["./","index.html","style.css?v=10","model.js?v=10","storage.js?v=10","app.js?v=10","import.js?v=10","manifest.json","assets/app-icon-180.png","assets/app-icon-192.png","assets/app-icon-512.png"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });
